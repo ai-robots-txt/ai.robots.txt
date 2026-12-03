@@ -236,7 +236,8 @@ class TestPolicyTokenFiltering(unittest.TestCase):
             },
         }
         self.assertIn("__usage_ai-training", json_to_txt(sample))
-        self.assertIn("ai\\-training", json_to_table(sample))
+        # Markdown table cells escape punctuation in the policy token.
+        self.assertIn(r"\_\_usage\_ai\-training", json_to_table(sample))
         for fn in (json_to_htaccess, json_to_nginx, json_to_lighttpd, json_to_caddy, json_to_haproxy):
             out = fn(sample)
             self.assertNotIn("__usage_ai-training", out)
