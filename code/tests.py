@@ -217,6 +217,32 @@ class TestExistingKey(unittest.TestCase):
         self.assertEqual("rosie", existing_key({}, "rosie"))
 
 
+class TestPolicyTokenFiltering(unittest.TestCase):
+    def test_usage_tokens_excluded_outside_robots_txt_and_table(self):
+        sample = {
+            "__usage_ai-training": {
+                "operator": "Not applicable.",
+                "respect": "Yes",
+                "function": "AI Data Scrapers",
+                "frequency": "Not applicable.",
+                "description": "Policy token.",
+            },
+            "ExampleBot": {
+                "operator": "Example",
+                "respect": "Yes",
+                "function": "Search",
+                "frequency": "Daily",
+                "description": "Bot.",
+            },
+        }
+        self.assertIn("__usage_ai-training", json_to_txt(sample))
+        self.assertIn("ai\\-training", json_to_table(sample))
+        for fn in (json_to_htaccess, json_to_nginx, json_to_lighttpd, json_to_caddy, json_to_haproxy):
+            out = fn(sample)
+            self.assertNotIn("__usage_ai-training", out)
+            self.assertIn("ExampleBot", out)
+
+
 if __name__ == "__main__":
     import os
     os.chdir(os.path.dirname(__file__))
