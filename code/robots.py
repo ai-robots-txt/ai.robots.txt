@@ -192,6 +192,11 @@ def json_to_table(robots_json):
     return table
 
 
+def _user_agent_entries(robots_json):
+    """Exclude non-User-Agent policy tokens such as __usage_ai-training."""
+    return {k: v for k, v in robots_json.items() if not k.startswith("__usage_")}
+
+
 def list_to_pcre(robots_json):
     # Python re is not 100% identical to PCRE which is used by Apache, but it
     # should probably be close enough in the real world for re.escape to work.
@@ -204,7 +209,7 @@ def list_to_pcre(robots_json):
             pattern = pattern.replace(fr"\{c}", c)
         return pattern
 
-    exact_agents = "|".join(map(escape, robots_json))
+    exact_agents = "|".join(map(escape, _user_agent_entries(robots_json)))
     return f"\\b({exact_agents})\\b"
 
 
@@ -251,7 +256,7 @@ def json_to_caddy(robot_json):
 
 def json_to_haproxy(robots_json):
     # Creates a source file for HAProxy. Follow instructions in the README to implement it.
-    txt = "\n".join(robots_json.keys())
+    txt = "\n".join(_user_agent_entries(robots_json).keys())
     return txt
 
 
