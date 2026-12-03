@@ -1239,6 +1239,13 @@
         "frequency": "Unclear at this time.",
         "description": "An undocumented crawler whose user agent links to Reflection, a company that builds AI models."
     },
+    "RiverBot": {
+        "operator": "[River](https://river.ai/)",
+        "respect": "Unclear at this time.",
+        "function": "Undocumented AI Agents",
+        "frequency": "Unclear at this time.",
+        "description": "An undocumented crawler whose user agent (RiverBot/1.0 (+https://river.ai/bot)) links to River, an AI company. Observed crawling sites in November 2026."
+    },
     "SBIntuitionsBot": {
         "operator": "[SB Intuitions](https://www.sbintuitions.co.jp/en/)",
         "respect": "[Yes](https://www.sbintuitions.co.jp/en/bot/)",
