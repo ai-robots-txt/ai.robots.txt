@@ -182,8 +182,8 @@ SemrushBot-SWA
 Shap-User
 ShapBot
 Sidetrade indexer bot
-SofyaBot
 Sofya-User
+SofyaBot
 Spider
 TavilyBot
 Terra Cotta

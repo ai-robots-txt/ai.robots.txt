@@ -1295,19 +1295,19 @@
         "operator": "[Sidetrade](https://www.sidetrade.com)",
         "respect": "Unclear at this time."
     },
-    "SofyaBot": {
-        "operator": "[Sofya](https://sofya.co)",
-        "respect": "[Yes](https://sofya.co/bot)",
-        "function": "Web search, fetch, extract and research API for AI agents.",
-        "frequency": "Unclear at this time.",
-        "description": "SofyaBot is the web crawler for Sofya. It builds Sofya's own search index, served at search.sofya.co."
-    },
     "Sofya-User": {
         "operator": "[Sofya](https://sofya.co)",
         "respect": "[Yes](https://sofya.co/bot)",
         "function": "Web search, fetch, extract and research API for AI agents.",
         "frequency": "Unclear at this time.",
         "description": "When someone using Sofya asks for a page, for example an AI agent reading a link its user gave it, Sofya-User user agent is used."
+    },
+    "SofyaBot": {
+        "operator": "[Sofya](https://sofya.co)",
+        "respect": "[Yes](https://sofya.co/bot)",
+        "function": "Web search, fetch, extract and research API for AI agents.",
+        "frequency": "Unclear at this time.",
+        "description": "SofyaBot is the web crawler for Sofya. It builds Sofya's own search index, served at search.sofya.co."
     },
     "Spider": {
         "operator": "Unclear at this time.",
