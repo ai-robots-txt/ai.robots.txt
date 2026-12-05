@@ -168,7 +168,7 @@ class TestRobotsNameCleaning(unittest.TestCase):
     def test_clean_name(self):
         from robots import clean_robot_name
 
-        self.assertEqual(clean_robot_name("Perplexity-User"), "Perplexity-User")
+        self.assertEqual(clean_robot_name("Perplexity‑User"), "Perplexity-User")
 
 class TestCaddyfileGeneration(unittest.TestCase, RobotsUnittestExtensions):
     maxDiff = 8192
