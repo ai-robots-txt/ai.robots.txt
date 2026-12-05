@@ -85,9 +85,9 @@ def get_agent_soup():
     return BeautifulSoup(response.text, "html.parser")
 
 
-def updated_robots_json(soup):
+def updated_robots_json(soup, existing_robots):
     """Update AI scraper information with data from knownagents.com."""
-    existing_content = load_robots_json()
+    existing_content = dict(existing_robots)
 
     for section in soup.find_all("div", {"class": "agent-links-section"}):
         category = section.find("h2").get_text()
@@ -159,7 +159,7 @@ def ingest_known_agents():
     old_robots_json = load_robots_json()
     soup = get_agent_soup()
     if soup:
-        robots_json = updated_robots_json(soup)
+        robots_json = updated_robots_json(soup, old_robots_json)
         print(
             "robots.json is unchanged."
             if robots_json == old_robots_json
