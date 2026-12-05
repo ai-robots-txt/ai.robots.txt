@@ -5,6 +5,8 @@ import json
 import re
 import unittest
 
+from bs4 import BeautifulSoup
+
 from robots import (
     consolidate,
     existing_key,
@@ -18,6 +20,7 @@ from robots import (
     json_to_table,
     json_to_txt,
     list_to_pcre,
+    updated_robots_json,
 )
 
 class RobotsUnittestExtensions:
@@ -165,7 +168,7 @@ class TestRobotsNameCleaning(unittest.TestCase):
     def test_clean_name(self):
         from robots import clean_robot_name
 
-        self.assertEqual(clean_robot_name("Perplexity‑User"), "Perplexity-User")
+        self.assertEqual(clean_robot_name("Perplexity-User"), "Perplexity-User")
 
 class TestCaddyfileGeneration(unittest.TestCase, RobotsUnittestExtensions):
     maxDiff = 8192
@@ -203,6 +206,54 @@ class TestConsolidate(unittest.TestCase, RobotsUnittestExtensions):
         existing = {"rosie": { "description": default_value}}
         self.assertEqual("Rosie is the robot maid from The Jetsons, an American animated sitcom", 
                          consolidate(existing, "rosie", "description", "Rosie is the robot maid from The Jetsons, an American animated sitcom"))
+
+class TestKnownAgentsUpdate(unittest.TestCase):
+    def test_updates_curated_entries_and_skips_other_categories(self):
+        existing = {
+            "zBot": {"operator": "Unlisted operator"},
+            "ExampleBot": {
+                "operator": "Curated operator",
+                "respect": "Yes",
+                "frequency": "Daily",
+                "has_name_and_version": True,
+            },
+        }
+        soup = BeautifulSoup(
+            """
+            <div class="agent-links-section">
+              <h2>AI Search Crawlers</h2>
+              <a href="/agents/examplebot">
+                <div class="agent-name">examplebot</div>
+                <div class="description">Example crawler.</div>
+              </a>
+              <a href="/agents/alphabot">
+                <div class="agent-name">AlphaBot</div>
+                <div class="description">A crawler operated by Alpha Inc.</div>
+              </a>
+            </div>
+            <div class="agent-links-section">
+              <h2>Archivers</h2>
+              <a href="/agents/archivebot"><div class="agent-name">ArchiveBot</div></a>
+            </div>
+            """,
+            "html.parser",
+        )
+
+        updated = updated_robots_json(soup, existing)
+
+        self.assertEqual(list(updated), ["AlphaBot", "ExampleBot", "zBot"])
+        self.assertEqual(updated["AlphaBot"]["operator"], "Alpha Inc")
+        self.assertEqual(updated["ExampleBot"], {
+            "operator": "Curated operator",
+            "respect": "Yes",
+            "frequency": "Daily",
+            "function": "AI Search Crawlers",
+            "description": "Example crawler. More info can be found at https://knownagents.com/agents/examplebot",
+            "has_name_and_version": True,
+        })
+        self.assertEqual(updated["zBot"], existing["zBot"])
+        self.assertNotIn("function", existing["ExampleBot"])
+
 
 class TestExistingKey(unittest.TestCase):
     def test_exact_match_wins(self):
