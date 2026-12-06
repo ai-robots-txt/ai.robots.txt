@@ -560,6 +560,13 @@
         "frequency": "No information provided.",
         "description": "FirecrawlAgent is a web crawler operated by Firecrawl that extracts web content and converts it into structured data for use in LLM and AI applications. More info can be found at https://knownagents.com/agents/firecrawlagent"
     },
+    "FreeSerpAIBot": {
+        "operator": "Unclear at this time.",
+        "description": "Free web search & SERP API built for AI agents. More info can be found at https://freeserp.ai",
+        "frequency": "Unclear at this time.",
+        "function": "AI Search Crawlers",
+        "respect": "Unclear at this time."
+    },
     "FriendlyCrawler": {
         "description": "Unclear who the operator is; but data is used for training/machine learning.",
         "frequency": "Unclear at this time.",
