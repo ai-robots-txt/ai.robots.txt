@@ -562,7 +562,7 @@
     },
     "FreeSerpAIBot": {
         "operator": "Unclear at this time.",
-        "description": "Free web search & SERP API built for AI agents. More info can be found at https://freeserp.ai",
+        "description": "Crawler for free web search & SERP API built for AI agents. More info can be found at https://freeserp.ai",
         "frequency": "Unclear at this time.",
         "function": "AI Search Crawlers",
         "respect": "Unclear at this time."
