@@ -197,6 +197,13 @@ def _user_agent_entries(robots_json):
     return {k: v for k, v in robots_json.items() if not k.startswith("__usage_")}
 
 
+# Known-agents entries whose name is a generic word equal to the entire
+# User-Agent header (for example `Spider`). Unanchoring these with word
+# boundaries blocks unrelated crawlers whose User-Agent includes the word
+# (e.g. "something spider"), so match them against the full header only.
+EXACT_ONLY_AGENTS = frozenset({"Spider"})
+
+
 def list_to_pcre(robots_json):
     # Python re is not 100% identical to PCRE which is used by Apache, but it
     # should probably be close enough in the real world for re.escape to work.
@@ -209,8 +216,17 @@ def list_to_pcre(robots_json):
             pattern = pattern.replace(fr"\{c}", c)
         return pattern
 
-    exact_agents = "|".join(map(escape, _user_agent_entries(robots_json)))
-    return f"\\b({exact_agents})\\b"
+    entries = _user_agent_entries(robots_json)
+    exact_only = [f"^{escape(k)}$" for k in entries if k in EXACT_ONLY_AGENTS]
+    word_agents = [escape(k) for k in entries if k not in EXACT_ONLY_AGENTS]
+
+    parts = []
+    if word_agents:
+        parts.append(f"\\b({'|'.join(word_agents)})\\b")
+    parts.extend(exact_only)
+    if len(parts) == 1:
+        return parts[0]
+    return f"(?:{'|'.join(parts)})"
 
 
 def json_to_htaccess(robot_json):

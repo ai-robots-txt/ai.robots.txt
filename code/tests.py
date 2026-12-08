@@ -78,6 +78,19 @@ class TestUserAgentPatternGeneration(unittest.TestCase):
         self.assertIsNotNone(pattern.search("spider"))
         self.assertIsNotNone(pattern.search("Mozilla/5.0 ExampleBot/1.0"))
 
+    def test_generic_spider_does_not_match_other_spiders(self):
+        pattern = re.compile(
+            list_to_pcre({"Spider": {}, "Bytespider": {}, "ExampleBot": {}}),
+            re.IGNORECASE,
+        )
+
+        self.assertIsNotNone(pattern.search("Spider"))
+        self.assertIsNotNone(pattern.search("spider"))
+        self.assertIsNotNone(pattern.search("Mozilla/5.0 Bytespider/1.0"))
+        self.assertIsNone(pattern.search("something spider"))
+        self.assertIsNone(pattern.search("OurCompanyName Test Spider"))
+        self.assertIsNone(pattern.search("Screaming Frog SEO Spider/19.0"))
+
     def test_generated_regex_against_real_user_agents(self):
         from pathlib import Path
         robots_json_path = Path(__file__).parent.parent / "robots.json"
@@ -137,6 +150,12 @@ class TestUserAgentPatternGeneration(unittest.TestCase):
             # added in #260; pinned here so the specific report cannot regress.
             "Mozilla/4.0 (compatible; MSIE 7.0; Windows NT 6.0; SLCC1; .NET CLR 2.0.50727; Media Center PC 5.0; .NET CLR 3.0.30729)",
             "Mozilla/4.0 (compatible; MSIE 8.0; Windows NT 6.1; Trident/4.0; SLCC2; .NET CLR 2.0.50727; Media Center PC 6.0)",
+            # Generic "Spider" entry should only match the exact User-Agent
+            # "Spider", not unrelated user agents containing the word "spider"
+            # (#212, #298).
+            "something spider",
+            "OurCompanyName Test Spider",
+            "Screaming Frog SEO Spider",
         ]
 
         for ua in non_ai_user_agents:
