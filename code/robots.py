@@ -261,9 +261,38 @@ def json_to_haproxy(robots_json):
 
 
 
-def update_file_if_changed(file_name, converter):
+def filter_robots_by_categories(
+    robots_json, include_categories=None, exclude_categories=None
+):
+    """Filter robots.json entries by their category (`function` field)."""
+    include_set = (
+        {c.strip().casefold() for c in include_categories if c.strip()}
+        if include_categories
+        else None
+    )
+    exclude_set = (
+        {c.strip().casefold() for c in exclude_categories if c.strip()}
+        if exclude_categories
+        else set()
+    )
+    if include_set is None and not exclude_set:
+        return robots_json
+
+    filtered = {}
+    for name, data in robots_json.items():
+        category = str(data.get("function", "")).strip().casefold()
+        if include_set is not None and category not in include_set:
+            continue
+        if category in exclude_set:
+            continue
+        filtered[name] = data
+    return filtered
+
+
+def update_file_if_changed(file_name, converter, robots_json=None):
     """Update files if newer content is available and log the (in)actions."""
-    new_content = converter(load_robots_json())
+    data = load_robots_json() if robots_json is None else robots_json
+    new_content = converter(data)
     filepath = Path(file_name)
     # "touch" will create the file if it doesn't exist yet
     filepath.touch()
@@ -275,33 +304,42 @@ def update_file_if_changed(file_name, converter):
         print(f"{file_name} has been updated.")
 
 
-def conversions():
+def conversions(include_categories=None, exclude_categories=None):
     """Triggers the conversions from the json file."""
-    update_file_if_changed(file_name="./robots.txt", converter=json_to_txt)
+    robots_json = filter_robots_by_categories(
+        load_robots_json(),
+        include_categories=include_categories,
+        exclude_categories=exclude_categories,
+    )
+    update_file_if_changed(
+        file_name="./robots.txt", converter=json_to_txt, robots_json=robots_json
+    )
     update_file_if_changed(
         file_name="./table-of-bot-metrics.md",
         converter=json_to_table,
+        robots_json=robots_json,
     )
     update_file_if_changed(
-        file_name="./.htaccess",
-        converter=json_to_htaccess,
+        file_name="./.htaccess", converter=json_to_htaccess, robots_json=robots_json
     )
     update_file_if_changed(
         file_name="./nginx-block-ai-bots.conf",
         converter=json_to_nginx,
+        robots_json=robots_json,
     )
     update_file_if_changed(
         file_name="./lighttpd-block-ai-bots.conf",
         converter=json_to_lighttpd,
+        robots_json=robots_json,
     )
     update_file_if_changed(
-        file_name="./Caddyfile",
-        converter=json_to_caddy,
+        file_name="./Caddyfile", converter=json_to_caddy, robots_json=robots_json
     )
 
     update_file_if_changed(
         file_name="./haproxy-block-ai-bots.txt",
         converter=json_to_haproxy,
+        robots_json=robots_json,
     )
 
 
@@ -323,6 +361,18 @@ if __name__ == "__main__":
         action="store_true",
         help="Create the robots.txt and markdown table from robots.json",
     )
+    parser.add_argument(
+        "--include-categories",
+        nargs="+",
+        metavar="CATEGORY",
+        help="Only include entries whose category matches one of these values when converting",
+    )
+    parser.add_argument(
+        "--exclude-categories",
+        nargs="+",
+        metavar="CATEGORY",
+        help="Exclude entries whose category matches any of these values when converting",
+    )
     args = parser.parse_args()
 
     if not (args.update or args.convert):
@@ -332,4 +382,7 @@ if __name__ == "__main__":
     if args.update:
         ingest_known_agents()
     if args.convert:
-        conversions()
+        conversions(
+            include_categories=args.include_categories,
+            exclude_categories=args.exclude_categories,
+        )

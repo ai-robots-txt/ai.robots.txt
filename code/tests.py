@@ -12,6 +12,7 @@ from robots import (
     existing_key,
     default_value,
     default_values,
+    filter_robots_by_categories,
     json_to_caddy,
     json_to_haproxy,
     json_to_htaccess,
@@ -293,6 +294,28 @@ class TestPolicyTokenFiltering(unittest.TestCase):
             out = fn(sample)
             self.assertNotIn("__usage_ai-training", out)
             self.assertIn("ExampleBot", out)
+
+
+class TestCategoryFiltering(unittest.TestCase):
+    def test_include_and_exclude_categories_filter_case_insensitively(self):
+        sample = {
+            "Code": {"function": "AI Coding Agents"},
+            "ClaudeBot": {"function": "AI Data Scrapers"},
+            "PerplexityBot": {"function": "AI Search Crawlers"},
+        }
+        excluded = filter_robots_by_categories(
+            sample, exclude_categories=["ai coding agents"]
+        )
+        self.assertNotIn("Code", excluded)
+        self.assertIn("ClaudeBot", excluded)
+        self.assertIn("PerplexityBot", excluded)
+
+        included = filter_robots_by_categories(
+            sample,
+            include_categories=["AI Data Scrapers", "AI Search Crawlers"],
+            exclude_categories=["ai search crawlers"],
+        )
+        self.assertEqual(list(included), ["ClaudeBot"])
 
 
 if __name__ == "__main__":
