@@ -86,9 +86,9 @@
     "Amazonbot": {
         "operator": "Amazon",
         "respect": "Yes",
-        "function": "Service improvement and enabling answers for Alexa users.",
+        "function": "Service improvement, enabling answers for Alexa users, and training Amazon AI models.",
         "frequency": "No information provided.",
-        "description": "Includes references to crawled website when surfacing answers via Alexa; does not clearly outline other uses."
+        "description": "Amazonbot is used to improve Amazon's products and services, provide answers via Alexa, and may be used to train Amazon AI models (https://developer.amazon.com/amazonbot)."
     },
     "AmazonBuyForMe": {
         "operator": "[Amazon](https://amazon.com)",
