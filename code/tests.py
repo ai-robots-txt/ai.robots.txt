@@ -12,6 +12,7 @@ from robots import (
     existing_key,
     default_value,
     default_values,
+    get_agent_soups,
     json_to_caddy,
     json_to_haproxy,
     json_to_htaccess,
@@ -253,6 +254,77 @@ class TestKnownAgentsUpdate(unittest.TestCase):
         })
         self.assertEqual(updated["zBot"], existing["zBot"])
         self.assertNotIn("function", existing["ExampleBot"])
+
+    def test_follows_pagination_across_categories_and_updates_amazonbot(self):
+        pages = {
+            "https://knownagents.com/agents/?agent_type_url_slug=ai-data-scraper": """
+                <div class="agent-links-section">
+                  <h2>AI Data Scrapers</h2>
+                  <a href="/agents/pageonebot">
+                    <div class="agent-name">PageOneBot</div>
+                    <div class="description">Page one crawler.</div>
+                  </a>
+                </div>
+                <div class="pagination-control">
+                  Page 1 of 2
+                  <a href="/agents?page=2&amp;agent_type_url_slug=ai-data-scraper">Next →</a>
+                </div>
+            """,
+            "https://knownagents.com/agents?page=2&agent_type_url_slug=ai-data-scraper": """
+                <div class="agent-links-section">
+                  <h2>AI Data Scrapers</h2>
+                  <a href="/agents/amazonbot">
+                    <div class="agent-name">Amazonbot</div>
+                    <div class="description">Amazonbot is used for model training and service improvement.</div>
+                  </a>
+                </div>
+                <div class="pagination-control">
+                  <a href="/agents?agent_type_url_slug=ai-data-scraper">← Previous</a>
+                  Page 2 of 2
+                </div>
+            """,
+        }
+        requested = []
+
+        class FakeResponse:
+            def __init__(self, text):
+                self.text = text
+
+            def raise_for_status(self):
+                return None
+
+        class FakeSession:
+            def get(self, url, timeout=30):
+                requested.append(url)
+                return FakeResponse(pages.get(url, ""))
+
+        soups = get_agent_soups(session=FakeSession())
+        updated = updated_robots_json(
+            soups,
+            {
+                "Amazonbot": {
+                    "operator": "Amazon",
+                    "respect": "Yes",
+                    "function": "Assistant",
+                    "frequency": "No explicit frequency provided.",
+                    "description": "Service improvement and enabling answers for Alexa users.",
+                }
+            },
+        )
+
+        self.assertIn(
+            "https://knownagents.com/agents/?agent_type_url_slug=ai-data-scraper",
+            requested,
+        )
+        self.assertIn(
+            "https://knownagents.com/agents?page=2&agent_type_url_slug=ai-data-scraper",
+            requested,
+        )
+        self.assertIn("PageOneBot", updated)
+        self.assertEqual(
+            updated["Amazonbot"]["description"],
+            "Amazonbot is used for model training and service improvement. More info can be found at https://knownagents.com/agents/amazonbot",
+        )
 
 
 class TestExistingKey(unittest.TestCase):

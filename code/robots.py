@@ -6,6 +6,7 @@ import requests
 
 from bs4 import BeautifulSoup
 from pathlib import Path
+from urllib.parse import urljoin
 
 to_include = [
     "AI Agents",
@@ -26,6 +27,16 @@ to_include = [
     # "Uncategorized",
     "Undocumented AI Agents",
 ]
+KNOWNAGENTS_AGENTS_URL = "https://knownagents.com/agents"
+CATEGORY_SLUGS = {
+    "AI Agents": "ai-agent",
+    "AI Assistants": "ai-assistant",
+    "AI Coding Agents": "ai-coding-agent",
+    "AI Data Providers": "ai-data-provider",
+    "AI Data Scrapers": "ai-data-scraper",
+    "AI Search Crawlers": "ai-search-crawler",
+    "Undocumented AI Agents": "undocumented-ai-agent",
+}
 default_values = {
     "Unclear at this time.",
     "No information provided.",
@@ -72,11 +83,54 @@ def load_robots_json():
     """Load the robots.json contents into a dictionary."""
     return json.loads(Path("./robots.json").read_text(encoding="utf-8"))
 
+def _next_page_url(soup):
+    """Return the next pagination URL from knownagents.com, if any."""
+    pagination = soup.find("div", {"class": "pagination-control"})
+    if pagination is None:
+        return None
+    for link in pagination.find_all("a", href=True):
+        if "next" in link.get_text().lower():
+            return urljoin("https://knownagents.com", link["href"])
+    return None
+
+
+def get_agent_soups(session=None, max_pages_per_category=20):
+    """Retrieve all paginated pages for included categories from knownagents.com."""
+    client = session or requests.Session()
+    soups = []
+    visited = set()
+
+    for category in to_include:
+        slug = CATEGORY_SLUGS.get(category)
+        next_url = (
+            f"{KNOWNAGENTS_AGENTS_URL}/?agent_type_url_slug={slug}"
+            if slug
+            else KNOWNAGENTS_AGENTS_URL
+        )
+        pages_fetched = 0
+        while next_url and next_url not in visited and pages_fetched < max_pages_per_category:
+            visited.add(next_url)
+            try:
+                response = client.get(next_url, timeout=30)
+                response.raise_for_status()
+            except requests.exceptions.RequestException as exc:
+                print(
+                    f"ERROR: Could not gather the current agents from {next_url}: {exc}"
+                )
+                break
+            soup = BeautifulSoup(response.text, "html.parser")
+            soups.append(soup)
+            pages_fetched += 1
+            next_url = _next_page_url(soup)
+
+    return soups
+
+
 def get_agent_soup():
     """Retrieve current agent data from knownagents.com."""
     session = requests.Session()
     try:
-        response = session.get("https://knownagents.com/agents")
+        response = session.get(KNOWNAGENTS_AGENTS_URL)
     except requests.exceptions.ConnectionError:
         print(
             "ERROR: Could not gather the current agents from https://knownagents.com/agents"
@@ -88,49 +142,51 @@ def get_agent_soup():
 def updated_robots_json(soup, existing_robots):
     """Update AI scraper information with data from knownagents.com."""
     existing_content = dict(existing_robots)
+    pages = [soup] if isinstance(soup, BeautifulSoup) else soup
 
-    for section in soup.find_all("div", {"class": "agent-links-section"}):
-        category = section.find("h2").get_text()
-        if category not in to_include:
-            continue
-        for agent in section.find_all("a", href=True):
-            name = agent.find("div", {"class": "agent-name"}).get_text().strip()
-            name = clean_robot_name(name)
-            name = existing_key(existing_content, name)
+    for page in pages:
+        for section in page.find_all("div", {"class": "agent-links-section"}):
+            category = section.find("h2").get_text()
+            if category not in to_include:
+                continue
+            for agent in section.find_all("a", href=True):
+                name = agent.find("div", {"class": "agent-name"}).get_text().strip()
+                name = clean_robot_name(name)
+                name = existing_key(existing_content, name)
 
-            desc_tag = agent.find("div", {"class": "description"})
-            if desc_tag is not None:
-                desc = desc_tag.get_text().strip()
-            else:
-                desc = "Description unavailable from knownagents.com"
+                desc_tag = agent.find("div", {"class": "description"})
+                if desc_tag is not None:
+                    desc = desc_tag.get_text().strip()
+                else:
+                    desc = "Description unavailable from knownagents.com"
 
-            # Parse the operator information from the description if possible
-            operator = default_value
-            if "operated by " in desc:
-                try:
-                    operator = desc.split("operated by ", 1)[1].split(".", 1)[0].strip()
-                except Exception as e:
-                    print(f"Error: {e}")
+                # Parse the operator information from the description if possible
+                operator = default_value
+                if "operated by " in desc:
+                    try:
+                        operator = desc.split("operated by ", 1)[1].split(".", 1)[0].strip()
+                    except Exception as e:
+                        print(f"Error: {e}")
 
-            robot = {
-                "operator": consolidate(existing_content, name, "operator", operator),
-                "respect": consolidate(existing_content, name, "respect", default_value),
-                "function": consolidate(existing_content, name, "function", f"{category}"),
-                "frequency": consolidate(existing_content, name, "frequency", default_value),
-                "description": consolidate(
-                    existing_content, name, 
-                    "description",
-                    "{desc} More info can be found at https://knownagents.com{path}".format(
-                        desc = desc, 
-                        path= agent['href'] if agent['href'].startswith('/') else "/".join("", "agents", agent["href"])
+                robot = {
+                    "operator": consolidate(existing_content, name, "operator", operator),
+                    "respect": consolidate(existing_content, name, "respect", default_value),
+                    "function": consolidate(existing_content, name, "function", f"{category}"),
+                    "frequency": consolidate(existing_content, name, "frequency", default_value),
+                    "description": consolidate(
+                        existing_content, name, 
+                        "description",
+                        "{desc} More info can be found at https://knownagents.com{path}".format(
+                            desc = desc, 
+                            path= agent['href'] if agent['href'].startswith('/') else "/".join("", "agents", agent["href"])
+                        ),
                     ),
-                ),
-            }
-            if "has_name_and_version" in existing_content.get(name, {}):
-                robot["has_name_and_version"] = existing_content[name][
-                    "has_name_and_version"
-                ]
-            existing_content[name] = robot
+                }
+                if "has_name_and_version" in existing_content.get(name, {}):
+                    robot["has_name_and_version"] = existing_content[name][
+                        "has_name_and_version"
+                    ]
+                existing_content[name] = robot
 
     print(f"Total: {len(existing_content)}")
     sorted_keys = sorted(existing_content, key=lambda k: k.lower())
@@ -157,9 +213,9 @@ def clean_robot_name(name):
 
 def ingest_known_agents():
     old_robots_json = load_robots_json()
-    soup = get_agent_soup()
-    if soup:
-        robots_json = updated_robots_json(soup, old_robots_json)
+    soups = get_agent_soups()
+    if soups:
+        robots_json = updated_robots_json(soups, old_robots_json)
         print(
             "robots.json is unchanged."
             if robots_json == old_robots_json

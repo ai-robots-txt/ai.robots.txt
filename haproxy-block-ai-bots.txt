@@ -7,12 +7,16 @@ AI2Bot-DeepResearchEval
 Ai2Bot-Dolma
 aiHitBot
 AIWebIndex
+AIWebIndex-Agent
+amazon-bedrock-knowledgebase
 amazon-kendra
 amazon-QBusiness
+amazon-Quick
 Amazonbot
 AmazonBuyForMe
 Amzn-SearchBot
 Amzn-User
+AndiAgent
 Andibot
 Anomura
 anthropic-ai
@@ -21,9 +25,12 @@ ApifyWebsiteContentCrawler
 Applebot
 Applebot-Extended
 Aranet-SearchBot
+artsdata-crawler
 atlassian-bot
+Augment-WebFetch
 Awario
 AzureAI-SearchBot
+BeansLLM-CorpusBot
 bedrockbot
 bigsur.ai
 BixelBot
@@ -45,6 +52,8 @@ Claude-User
 Claude-Web
 ClaudeBot
 CledaraBot
+Cloudflare-AI-Search
+Cloudflare-AI-Search-External
 Cloudflare-AutoRAG
 CloudflareBrowserRenderingCrawler
 CloudVertexBot
@@ -52,21 +61,28 @@ Code
 Codex
 cohere-ai
 cohere-training-data-crawler
+CohereBot
+Context7-Crawler
 Cotoyogi
 CragCrawler
 Crawl4AI
 Crawlspace
 Cursor
 Datenbank Crawler
+deepseek-harness
 DeepSeekBot
+DesearchBot
 Devin
 Diffbot
 Diffbot-User
+DigitalOceanGradientAICrawler
+Dola-SearchBot
 Dot
 DoubaoBot
 DuckAssistBot
 Echobot Bot
 EchoboxBot
+Element451Bot
 ElevenlabsBot
 ElevenlabsCrawler
 ERNIEBot
@@ -82,12 +98,14 @@ FriendlyCrawler
 GeistHaus-PageFetcher
 Gemini-Deep-Research
 GeneralRetrievalBot
+GitHubCopilotRuntime-WebFetch
 Google-Agent
 Google-CloudVertexBot
 Google-Extended
 Google-Firebase
 Google-Gemini-CLI
 Google-GeminiNotebook
+Google-Jetski-Antigravity
 Google-NotebookLM
 GoogleAgent-Mariner
 GoogleAgent-URLContext
@@ -96,9 +114,11 @@ GoogleOther-Image
 GoogleOther-Video
 GPTBot
 Grok Bot
+grok-agent
 GrokAppAndroid
 GrokBot
 Haiku-SearchBot
+HaikuBot
 HarkBot
 HatchFeed
 HenkBot
@@ -107,6 +127,7 @@ iAskBot
 iaskspider
 iaskspider/2.0
 ICC-Crawler
+ImageBot
 ImagesiftBot
 imageSpider
 img2dataset
@@ -114,11 +135,16 @@ Instinct
 ISSCyberRiskCrawler
 kagi-fetcher
 Kangaroo Bot
+KarlaCrawler
+Keenable-User
 KeenableBot
+KernelSearchBot
 Kimi-Agent
 Kimi-SearchBot
 Kimi-User
 KimiBot
+KimiCrawler
+KiroServer
 KlaviyoAIBot
 KunatoCrawler
 laion-huggingface-processor
@@ -135,16 +161,20 @@ Meta-ExternalAgent
 meta-externalfetcher
 Meta-ExternalFetcher
 meta-webindexer
+micro-crawl
 MiniMaxAgent
 MistralAI-Index
 MistralAI-Training
 MistralAI-User
 MistralAI-User/1.0
+MistralBot
 MoonshotBot
+MoonSpider
 Mozilla-Tabstack
 Muse
 MyCentralAIScraperBot
 NagetBot
+NavuBot
 nbot
 netEstate Imprint Crawler
 newsai
@@ -152,8 +182,10 @@ NotebookLM
 NovaAct
 OAI-AdsBot
 OAI-SearchBot
+OctenSearchBot
 omgili
 omgilibot
+OnirocoCrawler
 OpenAI
 opencode
 Operator
@@ -167,14 +199,20 @@ PetalBot
 PhindBot
 Poggio-Citations
 Poseidon Research Crawler
+ProRataInc
 qodercli
 QualifiedBot
+Quartr Crawler
 Querit-SearchBot
 QueritBot
 QuillBot
 quillbot.com
 QwenBot
+QwenCode
+recraft-image-dataset
 Reflectionbot
+RiverBot
+SalamandraVLM
 SBIntuitionsBot
 Scrapy
 ScryBot
@@ -185,7 +223,11 @@ ShapBot
 Sidetrade indexer bot
 Sofya-User
 SofyaBot
+SomethinggBot
+SperidLabsResearchCrawler
 Spider
+TalarionFrontierCrawler
+TalarionSearchBot
 TavilyBot
 Terra Cotta
 TerraCotta
@@ -203,10 +245,13 @@ webzio-extended
 wpbot
 WRTNBot
 xAI-Grok
+xAI-SearchBot
 YaK
 YandexAdditional
 YandexAdditionalBot
+YepBot
 YiBot
 YiyanBot
 YouBot
 ZanistaBot
+ZenphonyBot
