@@ -186,7 +186,6 @@ User-agent: ShapBot
 User-agent: Sidetrade indexer bot
 User-agent: Sofya-User
 User-agent: SofyaBot
-User-agent: Spider
 User-agent: TavilyBot
 User-agent: Terra Cotta
 User-agent: TerraCotta

@@ -85,6 +85,11 @@ def get_agent_soup():
     return BeautifulSoup(response.text, "html.parser")
 
 
+# Overly generic names from upstream directories that cause false-positive
+# blocking in regex-based server rules (see issues #212 and #298).
+EXCLUDED_AGENTS = {"spider"}
+
+
 def updated_robots_json(soup, existing_robots):
     """Update AI scraper information with data from knownagents.com."""
     existing_content = dict(existing_robots)
@@ -96,6 +101,8 @@ def updated_robots_json(soup, existing_robots):
         for agent in section.find_all("a", href=True):
             name = agent.find("div", {"class": "agent-name"}).get_text().strip()
             name = clean_robot_name(name)
+            if name.lower() in EXCLUDED_AGENTS:
+                continue
             name = existing_key(existing_content, name)
 
             desc_tag = agent.find("div", {"class": "description"})

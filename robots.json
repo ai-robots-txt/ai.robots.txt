@@ -1316,13 +1316,6 @@
         "frequency": "Unclear at this time.",
         "description": "SofyaBot is the web crawler for Sofya. It builds Sofya's own search index, served at search.sofya.co."
     },
-    "Spider": {
-        "operator": "Unclear at this time.",
-        "respect": "Unclear at this time.",
-        "function": "AI Data Scrapers",
-        "frequency": "Unclear at this time.",
-        "description": "Description unavailable from knownagents.com More info can be found at https://knownagents.com/agents/spider"
-    },
     "TavilyBot": {
         "operator": "Unclear at this time.",
         "respect": "Unclear at this time.",

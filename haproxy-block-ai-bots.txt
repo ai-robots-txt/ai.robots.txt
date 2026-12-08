@@ -185,7 +185,6 @@ ShapBot
 Sidetrade indexer bot
 Sofya-User
 SofyaBot
-Spider
 TavilyBot
 Terra Cotta
 TerraCotta

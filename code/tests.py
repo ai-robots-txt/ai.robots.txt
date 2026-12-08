@@ -295,6 +295,37 @@ class TestPolicyTokenFiltering(unittest.TestCase):
             self.assertIn("ExampleBot", out)
 
 
+class TestGenericSpiderExclusion(unittest.TestCase):
+    def test_generic_spider_not_imported_from_knownagents(self):
+        html = """
+        <div class="agent-links-section">
+            <h2>AI Data Scrapers</h2>
+            <a href="/agents/spider">
+                <div class="agent-name">Spider</div>
+                <div class="description">Generic spider</div>
+            </a>
+            <a href="/agents/examplebot">
+                <div class="agent-name">ExampleBot</div>
+                <div class="description">Specific bot</div>
+            </a>
+        </div>
+        """
+        result = updated_robots_json(BeautifulSoup(html, "html.parser"), {})
+        self.assertNotIn("Spider", result)
+        self.assertIn("ExampleBot", result)
+
+    def test_root_robots_pcre_does_not_block_arbitrary_spider_user_agents(self):
+        import re
+
+        with open("../robots.json", "rt", encoding="utf-8") as f:
+            robots_dict = json.load(f)
+        pattern = re.compile(list_to_pcre(robots_dict), re.IGNORECASE)
+        self.assertIsNone(pattern.search("something spider"))
+        self.assertIsNone(pattern.search("OurCompanyName Test Spider"))
+        self.assertIsNotNone(pattern.search("Bytespider"))
+        self.assertIsNotNone(pattern.search("TikTokSpider"))
+
+
 if __name__ == "__main__":
     import os
     os.chdir(os.path.dirname(__file__))
