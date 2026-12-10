@@ -1323,6 +1323,13 @@
         "frequency": "Unclear at this time.",
         "description": "Description unavailable from knownagents.com More info can be found at https://knownagents.com/agents/spider"
     },
+    "SunriseTranscriptionReach": {
+        "operator": "[Sunrise Transcription](https://www.sunrisetranscription.com/)",
+        "respect": "Unclear at this time.",
+        "function": "AI data scraper for medical transcription",
+        "frequency": "Unclear at this time.",
+        "description": "Scrapes data for AI training"
+    },
     "TavilyBot": {
         "operator": "Unclear at this time.",
         "respect": "Unclear at this time.",
