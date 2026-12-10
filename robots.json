@@ -1328,7 +1328,7 @@
         "respect": "Unclear at this time.",
         "function": "AI data scraper for medical transcription",
         "frequency": "Unclear at this time.",
-        "description": "Company doesn't publicize a bot page, but their About page says \"We aim to reduce provider burnout and improve the quality of patient records through accessible, affordable, and highly accurate documentation services\", https://www.sunrisetranscription.com/about.html"
+        "description": "Scrapes data for AI training"
     },
     "TavilyBot": {
         "operator": "Unclear at this time.",
