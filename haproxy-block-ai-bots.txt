@@ -186,6 +186,7 @@ Sidetrade indexer bot
 Sofya-User
 SofyaBot
 Spider
+SunriseTranscriptionReach
 TavilyBot
 Terra Cotta
 TerraCotta
