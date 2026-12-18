@@ -1,3 +1,5 @@
+ClarityBot
+Scout
 AddSearchBot
 AgentDataBot
 AgentTimes
