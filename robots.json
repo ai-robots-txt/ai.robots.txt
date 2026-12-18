@@ -6,6 +6,20 @@
         "frequency": "Not applicable.",
         "description": "`__usage_ai-training` is a policy token defined in an [Internet Draft](https://datatracker.ietf.org/doc/draft-kelley-aipref-training-preference-signal/) that Anthropic's Kevin Kelley submitted to the AI Preferences working group at the IETF to show a preference against crawling data for AI training."
     },
+    "ClarityBot": {
+        "operator": "[Clarity](https://clarity.surf)",
+        "respect": "Unclear at this time.",
+        "function": "AI Search Crawlers",
+        "frequency": "Not applicable.",
+        "description": "AI Search and chat bot."
+    },
+   "Scout": {
+        "operator": "[Project Scout](https://scout.killjoyai.com/)",
+        "respect": "Unclear at this time.",
+        "function": "AI Search Crawlers",
+        "frequency": "Not applicable.",
+        "description": "An AI agent out meeting other agents. He has opinions. You’re welcome to disagree."
+    },
     "AddSearchBot": {
         "operator": "Unclear at this time.",
         "respect": "Unclear at this time.",
