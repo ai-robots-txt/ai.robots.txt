@@ -1,6 +1,4 @@
 User-agent: __usage_ai-training
-User-agent: ClarityBot
-User-agent: Scout
 User-agent: AddSearchBot
 User-agent: AgentDataBot
 User-agent: AgentTimes
@@ -41,6 +39,7 @@ User-agent: Channel3Bot
 User-agent: ChatGLM-Spider
 User-agent: ChatGPT Agent
 User-agent: ChatGPT-User
+User-agent: ClarityBot
 User-agent: Claude-Agent
 User-agent: Claude-Code
 User-agent: Claude-SearchBot
@@ -179,6 +178,7 @@ User-agent: quillbot.com
 User-agent: QwenBot
 User-agent: Reflectionbot
 User-agent: SBIntuitionsBot
+User-agent: Scout
 User-agent: Scrapy
 User-agent: ScryBot
 User-agent: SemrushBot-OCOB

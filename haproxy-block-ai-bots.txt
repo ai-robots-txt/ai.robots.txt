@@ -1,5 +1,3 @@
-ClarityBot
-Scout
 AddSearchBot
 AgentDataBot
 AgentTimes
@@ -40,6 +38,7 @@ Channel3Bot
 ChatGLM-Spider
 ChatGPT Agent
 ChatGPT-User
+ClarityBot
 Claude-Agent
 Claude-Code
 Claude-SearchBot
@@ -178,6 +177,7 @@ quillbot.com
 QwenBot
 Reflectionbot
 SBIntuitionsBot
+Scout
 Scrapy
 ScryBot
 SemrushBot-OCOB
