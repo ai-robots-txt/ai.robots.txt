@@ -2,11 +2,13 @@
 
 <img src="/assets/images/noai-logo.png" width="100" alt="No AI entry logo" />
 
-This list contains AI-related crawlers of all types, regardless of purpose. We encourage you to contribute to and implement this list on your own site. See [information about the listed crawlers](./table-of-bot-metrics.md) and the [FAQ](https://github.com/ai-robots-txt/ai.robots.txt/blob/main/FAQ.md).
+The goal of this project is to exclude robots ("bots") used to train AI Large Language Models (LLMs) and bots invoked by LLMs. Bots used to construct regular search indices are not excluded, even when search results may be processed later by LLMs.
+See [information about the listed crawlers](./table-of-bot-metrics.md) and the [FAQ](https://github.com/ai-robots-txt/ai.robots.txt/blob/main/FAQ.md).
 
 A number of these crawlers have been sourced from [Known Agents](https://knownagents.com) and we appreciate the ongoing effort they put in to track these crawlers.
 
-If you'd like to add an AI-related crawler to the list, please see "Contributing" below.
+We encourage you to implement the list of excluded bots on your own site.
+If you'd like to add a bot to the list, please see "Contributing" below.
 
 ## Usage
 
