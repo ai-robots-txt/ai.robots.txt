@@ -25,8 +25,35 @@ This repository provides the following files in the top-level directory[^root]:
 
 `robots.txt` implements the Robots Exclusion Protocol ([RFC 9309](https://www.rfc-editor.org/rfc/rfc9309.html)).
 
-`.htaccess` may be used to configure web servers such as [Apache httpd](https://httpd.apache.org/) to return an error page when one of the listed AI crawlers sends a request to the web server.
+`.htaccess` may be used to configure web servers such as [Apache httpd](https://httpd.apache.org/docs/current/mod/mod_rewrite.html) to return an HTTP 403 Forbidden response when one of the listed AI crawlers sends a request to the web server.
 Note that, as stated in the [httpd documentation](https://httpd.apache.org/docs/current/howto/htaccess.html), more performant methods than an `.htaccess` file exist.
+
+The generated [`.htaccess`](./.htaccess) contains three directives.
+Place the file in the document root of the site you want to protect (it also applies to subdirectories below it).
+It requires Apache httpd with the `mod_rewrite` module enabled and a server configuration that allows `.htaccess` files to be processed.
+In simplified form, with the long list of crawler names shortened, the file looks like this:
+
+```
+RewriteEngine On
+RewriteCond %{HTTP_USER_AGENT} (\b(GPTBot|ClaudeBot|CCBot|...)\b) [NC]
+RewriteRule !^/?robots\.txt$ - [F]
+```
+
+`RewriteEngine On` turns the rewrite rules on for this directory.
+`RewriteCond` then tests the request's `User-Agent` header against the long alternation of listed crawler names.
+The `[NC]` flag makes that test case-insensitive, and the names are wrapped in `\b(...)\b` so a name only matches when it appears as a whole word in the `User-Agent`, not as part of a longer unrelated word.
+
+If, and only if, that condition matches, the `RewriteRule` decides what happens next.
+Its pattern is negated: `!^/?robots\.txt$` matches every requested path except exactly `robots.txt`, with or without a leading slash.
+The substitution is `-`, which means "leave the path unchanged": no file is rewritten and nothing is redirected, in particular not to `robots.txt`.
+Instead, the `[F]` flag forces Apache httpd to answer with an HTTP 403 Forbidden response and stop processing the request, so the requested content is not served.
+The crawler receives the server's default 403 error page, unless your server configuration defines a custom error page for 403 responses with `ErrorDocument`.
+`[F]` on its own is enough to stop the request; older examples sometimes also write `[F,L]`, where `L` ("last") stops any further rewrite rules from running.
+
+The one path that is not blocked is `robots.txt` itself.
+A listed crawler can still fetch `/robots.txt` and read the `Disallow` rules in it, while requests for any other page from a listed crawler get a 403.
+Requests whose `User-Agent` does not match the list, such as ordinary browsers, are not affected at all.
+Because matching is based only on the `User-Agent` string the client sends, a crawler that sends a different or no `User-Agent` will not be matched by this file.
 
 `nginx-block-ai-bots.conf` implements a Nginx configuration snippet that can be included in any virtual host `server {}` block via the `include` directive.
 
