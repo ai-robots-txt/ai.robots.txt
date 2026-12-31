@@ -1253,6 +1253,13 @@
         "frequency": "Unclear at this time.",
         "description": "An undocumented crawler whose user agent links to Reflection, a company that builds AI models."
     },
+    "RiverBot": {
+        "operator": "[River](https://river.ai/)",
+        "respect": "[Yes](https://river.ai/bot)",
+        "function": "Training and evaluating AI models.",
+        "frequency": "Unclear at this time.",
+        "description": "Crawler operated by River AI to train, fine-tune, and evalutate their AI models."
+    },
     "SBIntuitionsBot": {
         "operator": "[SB Intuitions](https://www.sbintuitions.co.jp/en/)",
         "respect": "[Yes](https://www.sbintuitions.co.jp/en/bot/)",
