@@ -176,6 +176,7 @@ QuillBot
 quillbot.com
 QwenBot
 Reflectionbot
+RiverBot
 SBIntuitionsBot
 Scout
 Scrapy
