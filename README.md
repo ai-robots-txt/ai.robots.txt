@@ -70,6 +70,9 @@ file on-the-fly.
 
 - [Robots.txt Tester](https://thedevtoolset.com/tools/robots-txt-tester/): checks URLs against many AI crawlers, Googlebot and other search bots at once, and shows which bots are allowed or blocked and the line that decides each verdict. Built on a port of Google's open-source robots.txt parser.
 
+- [layer7-monster/laravel](https://github.com/maxencefiu/layer7-monster-laravel): free Laravel package: It shows which AI bots are loading your site, hour by hour, and lets you choose for each one whether to accept it, slow it down, or reject it. No account required.
+
+
 ## Contributing
 
 Please note that AI-generated contributions are not permitted.
